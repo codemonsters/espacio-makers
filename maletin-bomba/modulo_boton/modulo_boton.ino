@@ -25,7 +25,7 @@ const int PIN_BOTON = 2;      // Pulsador entre D2 y GND
 const int PIN_ROJO  = 9;      // Patas del LED RGB (cada una con su resistencia de 220 ohm)
 const int PIN_VERDE = 10;
 const int PIN_AZUL  = 11;
-const bool ANODO_COMUN = false;  // Pon true si tu LED RGB es de ánodo común
+const bool ANODO_COMUN = true;   // Nuestros LED RGB son de ánodo común (pata larga a 5V)
 // -----------------------------------------------------------------
 
 // Colores posibles del puzzle

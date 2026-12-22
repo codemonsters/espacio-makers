@@ -18,7 +18,7 @@
 
 // ------------------------- CONFIGURACIÓN -------------------------
 const int  PIN_BOTON   = 2;      // Pulsador entre D2 y GND
-const byte DIR_LCD     = 0x27;   // Dirección I2C de la pantalla (si no va, prueba 0x3F)
+const byte DIR_LCD     = 0x3F;   // Dirección I2C de la pantalla (si no va, prueba 0x3F)
 const byte DIR_PRIMERA = 0x10;   // Primera dirección posible de un módulo de juego
 const byte DIR_ULTIMA  = 0x1F;   // Última dirección posible de un módulo de juego
 

@@ -55,12 +55,13 @@ colores nuevos (cian = verde + azul, magenta = rojo + azul). Algunas ideas:
 |---|---|
 | 1 | Arduino Nano |
 | 1 | Pulsador (mejor uno grande, tipo arcade 😎) |
-| 1 | LED RGB de **cátodo común** (4 patas; la más larga es el cátodo `−`) |
+| 1 | LED RGB de **ánodo común** (4 patas; la más larga es el ánodo `+`) |
 | 3 | Resistencias de 220 Ω (una por cada color del LED) |
 | — | Cables dupont, protoboard |
 
-> ¿Tu LED RGB es de **ánodo común** (la pata larga va a `+`)? Conecta la pata larga a `5V` en vez de a
-> `GND` y cambia en el sketch `ANODO_COMUN = true`.
+> Usamos LED de **ánodo común**: la pata larga va a `5V` y el sketch trabaja con `ANODO_COMUN = true`
+> (el color se enciende con `LOW`). Si tuvieras uno de cátodo común, conecta la pata larga a `GND` y
+> pon `ANODO_COMUN = false`.
 
 ## Esquema eléctrico
 
@@ -71,9 +72,9 @@ colores nuevos (cian = verde + azul, magenta = rojo + azul). Algunas ideas:
    Bus GND ────────►│ GND            │
    Bus SDA ◄───────►│ A4 (SDA)       │
    Bus SCL ────────►│ A5 (SCL)       │
-                    │                │          LED RGB (cátodo común)
+                    │                │          LED RGB (ánodo común)
                     │ D9  ───────────┼──[220Ω]──► R ┐
-                    │ D10 ───────────┼──[220Ω]──► G ├─ pata larga (−) ──► GND
+                    │ D10 ───────────┼──[220Ω]──► G ├─ pata larga (+) ──► 5V
                     │ D11 ───────────┼──[220Ω]──► B ┘
                     │                │
                     │ D2  ───────────┼──┐
@@ -96,7 +97,7 @@ colores nuevos (cian = verde + azul, magenta = rojo + azul). Algunas ideas:
 | LED rojo (R) | `D9` | A través de una resistencia de 220 Ω. |
 | LED verde (G) | `D10` | A través de una resistencia de 220 Ω. |
 | LED azul (B) | `D11` | A través de una resistencia de 220 Ω. |
-| LED pata común (larga) | `GND` | (`5V` si es de ánodo común). |
+| LED pata común (larga) | `5V` | Es de ánodo común. (`GND` si fuera de cátodo común). |
 | Pulsador, pata 1 | `D2` | Usa la *pull-up* interna: no hace falta resistencia. |
 | Pulsador, pata 2 | `GND` | Pulsado = `LOW`, suelto = `HIGH`. |
 | *(nada)* | `A0` | Se deja **sin conectar**: se lee para que el color salga más al azar. |
@@ -117,7 +118,7 @@ colores nuevos (cian = verde + azul, magenta = rojo + azul). Algunas ideas:
 
 | Problema | Prueba esto |
 |---|---|
-| Un color no se enciende | Revisa ese cable y su resistencia. Prueba a girar el LED: ¿es de ánodo común? |
-| Los colores salen "al revés" (encendido cuando debería estar apagado) | Es de ánodo común: `ANODO_COMUN = true`. |
+| Un color no se enciende | Revisa ese cable y su resistencia. Revisa que la pata larga vaya a `5V`. |
+| Los colores salen "al revés" (encendido cuando debería estar apagado) | Comprueba que `ANODO_COMUN` coincida con tu LED (`true` = ánodo común). |
 | El control no lo encuentra | `GND` común, `SDA`→`A4`, `SCL`→`A5`, y que no haya otro módulo con la misma dirección. |
 | Cuenta dos fallos de golpe | Rebotes del botón: sube el `delay(30)` del antirrebote a `50`. |
